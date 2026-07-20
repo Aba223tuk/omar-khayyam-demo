@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Omar Khayyam — Uzbek & Central Asian restaurant in Brooklyn's Little Odessa. Kebabs, plov, chebureki, manti. Dine-in, takeout & delivery. 3159 Coney Island Ave.">
+<meta name="theme-color" content="#9E2B25">
+<title>Omar Khayyam — Uzbek Restaurant in Brooklyn</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%239E2B25'/%3E%3Cg fill='none' stroke='%23F3E6C8' stroke-width='2.2'%3E%3Ccircle cx='32' cy='32' r='6'/%3E%3Cpath d='M32 12v8M32 44v8M12 32h8M44 32h8M18 18l6 6M40 40l6 6M46 18l-6 6M24 40l-6 6'/%3E%3C/g%3E%3Ccircle cx='32' cy='32' r='2.5' fill='%23D9A441'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Amiri:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#F3E6C8; --cream-soft:#F8F0DC; --paper:#FDF8EC;
+  --pom:#9E2B25; --pom-deep:#7C1F1B;
+  --saffron:#D9A441; --terra:#C1562C; --indigo:#2B3A67;
+  --cobalt:#123C5C; --turquoise:#2A9D8F;
+  --ink:#2E2118; --ink-soft:#5C4A3A;
+  --f-display:'El Messiri',serif;
+  --f-body:'Cormorant Garamond',Georgia,serif;
+  --f-poem:'Amiri',serif;
+  --t:.35s cubic-bezier(.4,0,.2,1);
+  --ease:cubic-bezier(.4,0,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{font-family:var(--f-body);font-size:19px;line-height:1.6;color:var(--ink);background:var(--paper)}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+::selection{background:var(--pom);color:var(--cream)}
+
+.container{width:100%;max-width:1120px;margin:0 auto;padding:0 1.25rem}
+
+/* ── ornament layers ─────────────────────────── */
+.suzani-bg{position:absolute;inset:0;pointer-events:none;opacity:.5;overflow:hidden}
+.rosette{position:absolute;width:340px;height:340px}
+.divider{display:flex;align-items:center;justify-content:center;gap:1rem;margin:0 auto;padding:0 1.25rem;max-width:520px}
+.divider::before,.divider::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--saffron))}
+.divider::after{background:linear-gradient(90deg,var(--saffron),transparent)}
+.divider svg{flex-shrink:0}
+
+/* ── header ─────────────────────────────────── */
+.header{position:fixed;top:0;left:0;right:0;z-index:100;transition:all var(--t);padding:1rem 0;background:transparent}
+.header.scrolled{background:rgba(253,248,236,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 rgba(158,43,37,.15);padding:.6rem 0}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:1.5rem}
+.nav__logo{font-family:var(--f-poem);font-size:1.5rem;color:var(--pom);letter-spacing:.01em;z-index:102}
+.nav__logo span{color:var(--saffron)}
+.nav__menu{display:flex;align-items:center;gap:1.9rem}
+.nav__link{font-family:var(--f-display);font-size:.95rem;font-weight:600;color:var(--ink-soft);letter-spacing:.04em;position:relative;padding:.3rem 0;transition:color var(--t)}
+.nav__link:hover{color:var(--pom)}
+.nav__link::after{content:'';position:absolute;left:0;bottom:0;width:0;height:2px;background:var(--saffron);transition:width var(--t)}
+.nav__link:hover::after{width:100%}
+.nav__call{font-family:var(--f-display);font-weight:600;font-size:.95rem;padding:.55rem 1.35rem;background:var(--pom);color:var(--cream);border-radius:999px;transition:all var(--t);white-space:nowrap}
+.nav__call:hover{background:var(--pom-deep);transform:translateY(-2px);box-shadow:0 8px 22px rgba(158,43,37,.35)}
+.nav__toggle{display:none;flex-direction:column;gap:5px;width:30px;height:30px;justify-content:center;background:none;border:none;cursor:pointer;z-index:102}
+.nav__toggle span{display:block;width:24px;height:2px;background:var(--pom);border-radius:2px;transition:all var(--t);transform-origin:center}
+.nav__toggle.active span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.nav__toggle.active span:nth-child(2){opacity:0}
+.nav__toggle.active span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+@media (max-width:820px){
+  .nav__menu{position:fixed;inset:0;background:var(--paper);flex-direction:column;justify-content:center;gap:2rem;right:-100%;transition:right var(--t);left:auto;width:100%;height:100dvh}
+  .nav__menu.active{right:0}
+  .nav__link{font-size:1.5rem}
+  .nav__item{opacity:0;transform:translateY(16px);transition:opacity .4s var(--ease),transform .4s var(--ease)}
+  .nav__menu.active .nav__item{opacity:1;transform:none}
+  .nav__menu.active .nav__item:nth-child(1){transition-delay:.06s}
+  .nav__menu.active .nav__item:nth-child(2){transition-delay:.12s}
+  .nav__menu.active .nav__item:nth-child(3){transition-delay:.18s}
+  .nav__menu.active .nav__item:nth-child(4){transition-delay:.24s}
+  .nav__menu.active .nav__item:nth-child(5){transition-delay:.3s}
+  .nav__toggle{display:flex}
+  .nav__logo{white-space:nowrap;font-size:1.25rem}
+}
+@media (max-width:480px){
+  .nav__call{padding:.5rem .85rem;font-size:.85rem}
+  .nav__call .call-label{display:none}
+}
+
+/* ── hero ───────────────────────────────────── */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:7rem 1.25rem 4rem;background:
+  radial-gradient(ellipse 90% 60% at 50% -10%,rgba(217,164,65,.22),transparent 60%),
+  var(--cream-soft);overflow:hidden}
+.hero__welcome{font-family:var(--f-display);font-weight:600;font-size:.95rem;letter-spacing:.22em;text-transform:uppercase;color:var(--terra);margin-bottom:1.4rem;opacity:0;animation:rise .9s .2s var(--ease) forwards}
+.hero__title{font-family:var(--f-poem);font-size:clamp(3rem,9vw,6rem);line-height:1.05;color:var(--pom);margin-bottom:.5rem;opacity:0;animation:rise .9s .35s var(--ease) forwards}
+.hero__sub{font-family:var(--f-display);font-weight:500;font-size:clamp(1.05rem,2.4vw,1.4rem);color:var(--indigo);letter-spacing:.12em;text-transform:uppercase;margin-bottom:1.8rem;opacity:0;animation:rise .9s .5s var(--ease) forwards}
+.hero__poem{font-family:var(--f-poem);font-style:italic;font-size:clamp(1.05rem,2vw,1.3rem);color:var(--ink-soft);max-width:520px;line-height:1.75;margin-bottom:2.4rem;opacity:0;animation:rise .9s .65s var(--ease) forwards}
+.hero__ctas{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;opacity:0;animation:rise .9s .8s var(--ease) forwards}
+.btn{display:inline-flex;align-items:center;gap:.5rem;font-family:var(--f-display);font-weight:600;font-size:1rem;padding:.85rem 2rem;border-radius:999px;transition:all var(--t)}
+.btn--primary{background:var(--pom);color:var(--cream);box-shadow:0 6px 20px rgba(158,43,37,.25)}
+.btn--primary:hover{background:var(--pom-deep);transform:translateY(-3px);box-shadow:0 12px 28px rgba(158,43,37,.35)}
+.btn--outline{border:2px solid var(--saffron);color:var(--ink)}
+.btn--outline:hover{background:var(--saffron);color:#fff;transform:translateY(-3px)}
+.hero__meta{display:flex;gap:1.6rem;flex-wrap:wrap;justify-content:center;margin-top:2.6rem;font-family:var(--f-display);font-size:.9rem;font-weight:500;color:var(--ink-soft);opacity:0;animation:rise .9s .95s var(--ease) forwards}
+.hero__meta span{display:inline-flex;align-items:center;gap:.45rem}
+.hero__meta .star{color:var(--saffron)}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+
+/* ── sections ───────────────────────────────── */
+.section{padding:5.5rem 0;position:relative}
+.section--cream{background:var(--cream-soft)}
+.section__head{text-align:center;max-width:660px;margin:0 auto 3.2rem}
+.section__kicker{font-family:var(--f-display);font-weight:600;font-size:.85rem;letter-spacing:.24em;text-transform:uppercase;color:var(--terra);display:block;margin-bottom:.8rem}
+.section__title{font-family:var(--f-display);font-weight:700;font-size:clamp(2rem,5vw,3rem);color:var(--pom);line-height:1.15;margin-bottom:1rem}
+.section__lead{font-size:1.15rem;color:var(--ink-soft)}
+
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.reveal.is-visible{opacity:1;transform:none}
+
+/* ── about ──────────────────────────────────── */
+.about{display:grid;grid-template-columns:1.15fr .85fr;gap:3.5rem;align-items:center}
+.about__text p{margin-bottom:1.2rem;font-size:1.15rem;color:var(--ink-soft)}
+.about__text strong{color:var(--pom);font-weight:600}
+.about__poem{position:relative;padding:2.6rem 2.2rem;background:#fff;border:1px solid rgba(217,164,65,.5);border-radius:4px;box-shadow:0 18px 44px rgba(46,33,24,.08)}
+.about__poem::before,.about__poem::after{content:'';position:absolute;width:52px;height:52px;border:2px solid var(--saffron)}
+.about__poem::before{top:-9px;left:-9px;border-right:0;border-bottom:0}
+.about__poem::after{bottom:-9px;right:-9px;border-left:0;border-top:0}
+.about__poem blockquote{font-family:var(--f-poem);font-style:italic;font-size:1.25rem;line-height:1.9;color:var(--ink)}
+.about__poem cite{display:block;margin-top:1.2rem;font-family:var(--f-display);font-style:normal;font-size:.85rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--terra)}
+@media (max-width:820px){.about{grid-template-columns:1fr;gap:2.5rem}}
+
+/* ── signature dishes ───────────────────────── */
+.dishes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:1.4rem}
+.dish{position:relative;background:#fff;border:1px solid rgba(158,43,37,.14);border-radius:6px;padding:2rem 1.6rem 1.7rem;transition:all var(--t);overflow:hidden}
+.dish:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(46,33,24,.12);border-color:var(--saffron)}
+.dish__medallion{width:54px;height:54px;margin-bottom:1.2rem}
+.dish__name{font-family:var(--f-display);font-weight:600;font-size:1.3rem;color:var(--pom);margin-bottom:.15rem}
+.dish__native{font-size:1rem;font-style:italic;color:var(--turquoise);margin-bottom:.7rem}
+.dish__desc{font-size:1.02rem;color:var(--ink-soft);line-height:1.55}
+.dish__price{position:absolute;top:1.5rem;right:1.5rem;font-family:var(--f-display);font-weight:700;color:var(--saffron);font-size:1.05rem}
+
+/* ── menu ───────────────────────────────────── */
+.menu-note{max-width:640px;margin:0 auto 2.6rem;text-align:center;font-size:1.02rem;color:var(--ink-soft);font-style:italic}
+.menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:2.6rem 3.5rem;max-width:980px;margin:0 auto}
+.menu-cat{break-inside:avoid}
+.menu-cat h3{font-family:var(--f-display);font-weight:700;font-size:1.35rem;color:var(--indigo);padding-bottom:.5rem;margin-bottom:1rem;border-bottom:2px solid var(--saffron);display:flex;justify-content:space-between;align-items:baseline}
+.menu-cat h3 small{font-size:.8rem;font-weight:500;letter-spacing:.08em;color:var(--terra);text-transform:uppercase}
+.mi{display:flex;justify-content:space-between;align-items:baseline;gap:.8rem;padding:.42rem 0;font-size:1.08rem}
+.mi + .mi{border-top:1px dashed rgba(158,43,37,.18)}
+.mi__name{color:var(--ink)}
+.mi__name em{font-size:.92rem;color:var(--ink-soft)}
+.mi__dots{flex:1;border-bottom:1px dotted rgba(92,74,58,.4);transform:translateY(-4px)}
+.mi__price{font-family:var(--f-display);font-weight:600;color:var(--pom);white-space:nowrap}
+.mi--star .mi__name::after{content:'✦';color:var(--saffron);margin-left:.4rem;font-size:.85rem}
+@media (max-width:760px){.menu-grid{grid-template-columns:1fr}}
+.menu-cta{text-align:center;margin-top:3rem}
+
+/* ── reviews ────────────────────────────────── */
+.reviews{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));gap:1.4rem}
+.review{background:#fff;border-radius:6px;padding:1.9rem 1.7rem;border-top:4px solid var(--saffron);box-shadow:0 10px 30px rgba(46,33,24,.07);transition:transform var(--t)}
+.review:hover{transform:translateY(-4px)}
+.review__stars{color:var(--saffron);letter-spacing:.15em;margin-bottom:.9rem;font-size:.95rem}
+.review__text{font-size:1.08rem;font-style:italic;color:var(--ink);line-height:1.65;margin-bottom:1rem}
+.review__src{font-family:var(--f-display);font-size:.85rem;font-weight:600;letter-spacing:.06em;color:var(--ink-soft);text-transform:uppercase}
+.rating-strip{display:flex;gap:2.4rem;justify-content:center;flex-wrap:wrap;margin-top:3rem}
+.rating{text-align:center}
+.rating__num{font-family:var(--f-display);font-weight:700;font-size:2.2rem;color:var(--pom)}
+.rating__label{font-size:.95rem;color:var(--ink-soft)}
+
+/* ── visit ──────────────────────────────────── */
+.visit{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
+.visit__card{background:#fff;border-radius:6px;padding:2.2rem;box-shadow:0 14px 36px rgba(46,33,24,.08);border:1px solid rgba(217,164,65,.4)}
+.visit__card h3{font-family:var(--f-display);font-weight:700;font-size:1.3rem;color:var(--indigo);margin-bottom:1.2rem}
+.hours{width:100%;font-size:1.05rem}
+.hours td{padding:.4rem 0}
+.hours td:last-child{text-align:right;font-family:var(--f-display);font-weight:600;color:var(--ink)}
+.hours tr.today td{color:var(--pom);font-weight:600}
+.hours tr.closed td:last-child{color:var(--terra)}
+.hours-note{margin-top:1rem;font-size:.92rem;font-style:italic;color:var(--ink-soft)}
+.visit__row{display:flex;gap:.9rem;align-items:flex-start;padding:.7rem 0;font-size:1.08rem}
+.visit__row + .visit__row{border-top:1px dashed rgba(158,43,37,.18)}
+.visit__row .ico{color:var(--terra);font-size:1.15rem;flex-shrink:0;width:24px;text-align:center}
+.visit__row a{color:var(--pom);font-weight:600;border-bottom:1px solid rgba(158,43,37,.3);transition:border-color var(--t)}
+.visit__row a:hover{border-color:var(--pom)}
+.order-btns{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.4rem}
+.order-btn{font-family:var(--f-display);font-weight:600;font-size:.92rem;padding:.6rem 1.3rem;border-radius:999px;border:2px solid var(--indigo);color:var(--indigo);transition:all var(--t)}
+.order-btn:hover{background:var(--indigo);color:var(--cream);transform:translateY(-2px)}
+@media (max-width:820px){.visit{grid-template-columns:1fr}}
+
+/* ── footer ─────────────────────────────────── */
+.footer{background:var(--cobalt);color:rgba(245,241,228,.85);padding:3.5rem 0 2rem;position:relative;overflow:hidden}
+.footer__grid{display:flex;justify-content:space-between;gap:2.5rem;flex-wrap:wrap;margin-bottom:2.5rem;position:relative}
+.footer__brand .logo{font-family:var(--f-poem);font-size:1.7rem;color:var(--cream)}
+.footer__brand .logo span{color:var(--saffron)}
+.footer__brand p{max-width:300px;font-size:1rem;margin-top:.7rem;color:rgba(245,241,228,.65)}
+.footer__col h4{font-family:var(--f-display);font-size:.85rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--turquoise);margin-bottom:1rem}
+.footer__col li{margin-bottom:.55rem;font-size:1rem}
+.footer__col a{transition:color var(--t)}
+.footer__col a:hover{color:var(--saffron)}
+.footer__bottom{border-top:1px solid rgba(42,157,143,.3);padding-top:1.6rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.92rem;color:rgba(245,241,228,.55);position:relative}
+.footer__bottom a{color:var(--saffron)}
+.girih{position:absolute;inset:auto 0 0 0;height:110px;opacity:.08;pointer-events:none}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+.hero__welcome,.hero__title,.hero__sub,.hero__poem,.hero__ctas,.hero__meta{opacity:1}}
+:focus-visible{outline:3px solid var(--turquoise);outline-offset:3px;border-radius:4px}
+</style>
+</head>
+<body>
+
+<!-- ═══ suzani rosette (reused via <use>) ═══ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="rosette">
+      <!-- 8-petal suzani medallion: center dot → teardrop ring → petal ring, chain-stitch outlines -->
+      <circle cx="100" cy="100" r="12" fill="#D9A441"/>
+      <circle cx="100" cy="100" r="12" fill="none" stroke="#9E2B25" stroke-width="2" stroke-dasharray="4 3"/>
+      <g id="tear8">
+        <path d="M100 78 C95 66 100 56 100 52 C100 56 105 66 100 78 Z" fill="#9E2B25"/>
+      </g>
+      <use href="#tear8" transform="rotate(45 100 100)"/>
+      <use href="#tear8" transform="rotate(90 100 100)"/>
+      <use href="#tear8" transform="rotate(135 100 100)"/>
+      <use href="#tear8" transform="rotate(180 100 100)"/>
+      <use href="#tear8" transform="rotate(225 100 100)"/>
+      <use href="#tear8" transform="rotate(270 100 100)"/>
+      <use href="#tear8" transform="rotate(315 100 100)"/>
+      <g id="petal8">
+        <path d="M100 46 C86 36 88 16 100 6 C112 16 114 36 100 46 Z" fill="none" stroke="#C1562C" stroke-width="2.5"/>
+        <path d="M100 40 C92 32 93 20 100 13 C107 20 108 32 100 40 Z" fill="#D9A441" opacity=".55"/>
+      </g>
+      <use href="#petal8" transform="rotate(45 100 100)"/>
+      <use href="#petal8" transform="rotate(90 100 100)"/>
+      <use href="#petal8" transform="rotate(135 100 100)"/>
+      <use href="#petal8" transform="rotate(180 100 100)"/>
+      <use href="#petal8" transform="rotate(225 100 100)"/>
+      <use href="#petal8" transform="rotate(270 100 100)"/>
+      <use href="#petal8" transform="rotate(315 100 100)"/>
+      <circle cx="100" cy="100" r="96" fill="none" stroke="#2B3A67" stroke-width="1.5" stroke-dasharray="1 6" opacity=".6"/>
+    </g>
+    <g id="mini-rosette">
+      <circle cx="20" cy="20" r="4" fill="#D9A441"/>
+      <g id="mp"><path d="M20 12 C17 8 17.5 4 20 1.5 C22.5 4 23 8 20 12 Z" fill="#9E2B25"/></g>
+      <use href="#mp" transform="rotate(60 20 20)"/>
+      <use href="#mp" transform="rotate(120 20 20)"/>
+      <use href="#mp" transform="rotate(180 20 20)"/>
+      <use href="#mp" transform="rotate(240 20 20)"/>
+      <use href="#mp" transform="rotate(300 20 20)"/>
+    </g>
+  </defs>
+</svg>
+
+<header class="header" id="header">
+  <nav class="nav container">
+    <a href="#top" class="nav__logo">Omar <span>Khayyam</span></a>
+    <ul class="nav__menu" id="nav-menu">
+      <li class="nav__item"><a href="#about" class="nav__link">Our Table</a></li>
+      <li class="nav__item"><a href="#signatures" class="nav__link">Signatures</a></li>
+      <li class="nav__item"><a href="#menu" class="nav__link">Menu</a></li>
+      <li class="nav__item"><a href="#reviews" class="nav__link">Reviews</a></li>
+      <li class="nav__item"><a href="#visit" class="nav__link">Visit</a></li>
+    </ul>
+    <a href="tel:+17189753664" class="nav__call">☎<span class="call-label"> (718) 975-3664</span></a>
+    <button class="nav__toggle" id="nav-toggle" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </nav>
+</header>
+
+<main id="top">
+
+<!-- ═══ HERO ═══ -->
+<section class="hero">
+  <div class="suzani-bg" aria-hidden="true">
+    <svg class="rosette" style="top:-90px;left:-100px" viewBox="0 0 200 200"><use href="#rosette" opacity=".18"/></svg>
+    <svg class="rosette" style="bottom:-110px;right:-90px;width:420px;height:420px" viewBox="0 0 200 200"><use href="#rosette" opacity=".14"/></svg>
+    <svg class="rosette" style="top:18%;right:6%;width:130px;height:130px" viewBox="0 0 200 200"><use href="#rosette" opacity=".12"/></svg>
+  </div>
+  <p class="hero__welcome">Xush kelibsiz &nbsp;·&nbsp; Добро пожаловать &nbsp;·&nbsp; Welcome</p>
+  <h1 class="hero__title">Omar Khayyam</h1>
+  <p class="hero__sub">Uzbek &amp; Central Asian Kitchen — Brooklyn</p>
+  <p class="hero__poem">"A Book of Verses underneath the Bough,<br>
+  A Jug of Wine, a Loaf of Bread — and Thou…"</p>
+  <div class="hero__ctas">
+    <a href="#menu" class="btn btn--primary">See the Menu</a>
+    <a href="#visit" class="btn btn--outline">Order Delivery</a>
+  </div>
+  <div class="hero__meta">
+    <span><span class="star">★</span> 4.4 · 824 Google reviews</span>
+    <span>❋ Little Odessa, Brooklyn</span>
+    <span>❋ Dine-in · Takeout · Delivery</span>
+  </div>
+</section>
+
+<!-- ═══ ABOUT ═══ -->
+<section class="section" id="about">
+  <div class="container">
+    <div class="section__head reveal">
+      <span class="section__kicker">Bizning dasturxon — Our Table</span>
+      <h2 class="section__title">A corner of Samarkand on Coney Island Avenue</h2>
+    </div>
+    <div class="about">
+      <div class="about__text reveal">
+        <p>Named for the Persian poet who praised good bread and better company, <strong>Omar Khayyam</strong> is a neighborhood institution in Brooklyn's Little Odessa — a small, warm room where the mangal is always hot and most tables are regulars.</p>
+        <p>The kitchen cooks the food of the Silk Road the way it's cooked at home: <strong>plov</strong> rich with lamb and carrots, hand-formed <strong>manti</strong>, crackling <strong>chebureki</strong>, and skewers of <strong>lyulya and lamb</strong> grilled over flame. Alongside them, the Russian and Georgian dishes every Brighton table knows — borscht, kharcho, herring, blintzes.</p>
+        <p>No white tablecloths, no fuss. <strong>Quality beats quantity</strong>, portions are honest, and the samovar's always on. Come as you are, bring the whole family — that's the point.</p>
+      </div>
+      <figure class="about__poem reveal">
+        <blockquote>"Come, fill the Cup, and in the Fire of Spring<br>
+        Your Winter-garment of Repentance fling:<br>
+        The Bird of Time has but a little way<br>
+        To flutter — and the Bird is on the Wing."</blockquote>
+        <cite>— Omar Khayyam, Rubáiyát</cite>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SIGNATURES ═══ -->
+<section class="section section--cream" id="signatures">
+  <div class="container">
+    <div class="section__head reveal">
+      <span class="section__kicker">Yoqimli ishtaha — Приятного аппетита</span>
+      <h2 class="section__title">What the regulars order</h2>
+      <p class="section__lead">Six dishes guests mention over and over, in 824 reviews and counting.</p>
+    </div>
+    <div class="dishes">
+      <article class="dish reveal">
+        <svg class="dish__medallion" viewBox="0 0 40 40"><use href="#mini-rosette"/></svg>
+        <span class="dish__price">$6.99</span>
+        <h3 class="dish__name">Plov</h3>
+        <p class="dish__native">osh · плов</p>
+        <p class="dish__desc">The national dish of Uzbekistan — rice simmered with lamb, sweet carrots and cumin in a cast-iron kazan.</p>
+      </article>
+      <article class="dish reveal">
+        <svg class="dish__medallion" viewBox="0 0 40 40"><use href="#mini-rosette"/></svg>
+        <span class="dish__price">$3.99</span>
+        <h3 class="dish__name">Lyulya Kebab</h3>
+        <p class="dish__native">lyulya · люля-кебаб</p>
+        <p class="dish__desc">Hand-minced seasoned lamb formed on the skewer and grilled over open flame. Order them by the pair.</p>
+      </article>
+      <article class="dish reveal">
+        <svg class="dish__medallion" viewBox="0 0 40 40"><use href="#mini-rosette"/></svg>
+        <span class="dish__price">$2.00</span>
+        <h3 class="dish__name">Chebureki</h3>
+        <p class="dish__native">chiburak · чебуреки</p>
+        <p class="dish__desc">Deep-fried half-moon turnovers, shatteringly crisp outside, juicy spiced beef inside. A cult favorite here.</p>
+      </article>
+      <article class="dish reveal">
+        <svg class="dish__medallion" viewBox="0 0 40 40"><use href="#mini-rosette"/></svg>
+        <span class="dish__price">$6.99</span>
+        <h3 class="dish__name">Manti</h3>
+        <p class="dish__native">manti · манты</p>
+        <p class="dish__desc">Steamed dumplings pleated by hand, filled with lamb and onion, finished with cool sour cream.</p>
+      </article>
+      <article class="dish reveal">
+        <svg class="dish__medallion" viewBox="0 0 40 40"><use href="#mini-rosette"/></svg>
+        <span class="dish__price">$10.99</span>
+        <h3 class="dish__name">Chicken Tabaka</h3>
+        <p class="dish__native">цыплёнок табака</p>
+        <p class="dish__desc">Whole young chicken flattened and pan-crisped Georgian-style — golden skin, garlic, no shortcuts.</p>
+      </article>
+      <article class="dish reveal">
+        <svg class="dish__medallion" viewBox="0 0 40 40"><use href="#mini-rosette"/></svg>
+        <span class="dish__price">$15.99</span>
+        <h3 class="dish__name">Whole Branzino</h3>
+        <p class="dish__native">branzino · сибас</p>
+        <p class="dish__desc">"So well cooked, and it came with a side dish" — whole grilled fish, simply seasoned, always fresh.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ MENU ═══ -->
+<section class="section" id="menu">
+  <div class="container">
+    <div class="section__head reveal">
+      <span class="section__kicker">Taomnoma — Меню</span>
+      <h2 class="section__title">The menu</h2>
+    </div>
+    <p class="menu-note reveal">Kebabs are priced per skewer — order a few. ✦ marks the house favorites. Prices from our online menu and subject to change.</p>
+    <div class="menu-grid">
+      <div class="menu-cat reveal">
+        <h3>Salads <small>Salatlar</small></h3>
+        <div class="mi mi--star"><span class="mi__name">Navruz Salad</span><span class="mi__dots"></span><span class="mi__price">$5.99</span></div>
+        <div class="mi"><span class="mi__name">Achichuk Salad</span><span class="mi__dots"></span><span class="mi__price">$7.99</span></div>
+        <div class="mi"><span class="mi__name">Tashkent Salad</span><span class="mi__dots"></span><span class="mi__price">$7.99</span></div>
+        <div class="mi"><span class="mi__name">Eggplant "Khayyam"</span><span class="mi__dots"></span><span class="mi__price">$7.99</span></div>
+        <div class="mi"><span class="mi__name">Beef Tongue Salad</span><span class="mi__dots"></span><span class="mi__price">$7.99</span></div>
+        <div class="mi"><span class="mi__name">Morkovcha <em>(Korean carrot)</em></span><span class="mi__dots"></span><span class="mi__price">$4.99</span></div>
+        <div class="mi"><span class="mi__name">Greek Salad</span><span class="mi__dots"></span><span class="mi__price">$8.99</span></div>
+      </div>
+      <div class="menu-cat reveal">
+        <h3>Soups <small>Sho'rvalar</small></h3>
+        <div class="mi mi--star"><span class="mi__name">Shurpa <em>(lamb &amp; vegetable)</em></span><span class="mi__dots"></span><span class="mi__price">$5.99</span></div>
+        <div class="mi mi--star"><span class="mi__name">Lagman <em>(hand-pulled noodle)</em></span><span class="mi__dots"></span><span class="mi__price">$6.99</span></div>
+        <div class="mi"><span class="mi__name">Kharcho</span><span class="mi__dots"></span><span class="mi__price">$5.99</span></div>
+        <div class="mi"><span class="mi__name">Borscht</span><span class="mi__dots"></span><span class="mi__price">$5.99</span></div>
+        <div class="mi"><span class="mi__name">Kala-Pocha / Khash</span><span class="mi__dots"></span><span class="mi__price">$7.99</span></div>
+        <div class="mi"><span class="mi__name">Okroshka <em>(cold)</em></span><span class="mi__dots"></span><span class="mi__price">$5.99</span></div>
+      </div>
+      <div class="menu-cat reveal">
+        <h3>From the Dough <small>Xamir taomlar</small></h3>
+        <div class="mi mi--star"><span class="mi__name">Cheburek</span><span class="mi__dots"></span><span class="mi__price">$2.00</span></div>
+        <div class="mi mi--star"><span class="mi__name">Manti <em>(steamed dumplings)</em></span><span class="mi__dots"></span><span class="mi__price">$6.99</span></div>
+        <div class="mi"><span class="mi__name">Samsa</span><span class="mi__dots"></span><span class="mi__price">$2.00</span></div>
+        <div class="mi"><span class="mi__name">Vareniki / Pirogi</span><span class="mi__dots"></span><span class="mi__price">$5.99</span></div>
+        <div class="mi"><span class="mi__name">Gizhde</span><span class="mi__dots"></span><span class="mi__price">$3.00</span></div>
+        <div class="mi"><span class="mi__name">Pita Bread</span><span class="mi__dots"></span><span class="mi__price">$2.50</span></div>
+      </div>
+      <div class="menu-cat reveal">
+        <h3>Kebabs <small>per skewer · Shashlik</small></h3>
+        <div class="mi mi--star"><span class="mi__name">Lyulya Kebab</span><span class="mi__dots"></span><span class="mi__price">$3.99</span></div>
+        <div class="mi mi--star"><span class="mi__name">Lamb Kebab</span><span class="mi__dots"></span><span class="mi__price">$4.99</span></div>
+        <div class="mi"><span class="mi__name">Lamb Ribs</span><span class="mi__dots"></span><span class="mi__price">$4.99</span></div>
+        <div class="mi"><span class="mi__name">Beef Kebab</span><span class="mi__dots"></span><span class="mi__price">$4.99</span></div>
+        <div class="mi"><span class="mi__name">Chicken Kebab</span><span class="mi__dots"></span><span class="mi__price">$3.99</span></div>
+        <div class="mi"><span class="mi__name">Veal Liver Kebab</span><span class="mi__dots"></span><span class="mi__price">$4.99</span></div>
+        <div class="mi"><span class="mi__name">Quail</span><span class="mi__dots"></span><span class="mi__price">$8.99</span></div>
+        <div class="mi"><span class="mi__name">Salmon Kebab</span><span class="mi__dots"></span><span class="mi__price">$12.99</span></div>
+      </div>
+      <div class="menu-cat reveal">
+        <h3>Mains <small>Asosiy taomlar</small></h3>
+        <div class="mi mi--star"><span class="mi__name">Plov <em>(Uzbek pilaf)</em></span><span class="mi__dots"></span><span class="mi__price">$6.99</span></div>
+        <div class="mi mi--star"><span class="mi__name">Chicken Tabaka</span><span class="mi__dots"></span><span class="mi__price">$10.99</span></div>
+        <div class="mi"><span class="mi__name">Beef Stroganoff</span><span class="mi__dots"></span><span class="mi__price">$10.99</span></div>
+        <div class="mi"><span class="mi__name">Whole Branzino</span><span class="mi__dots"></span><span class="mi__price">$15.99</span></div>
+        <div class="mi"><span class="mi__name">Fried Trout</span><span class="mi__dots"></span><span class="mi__price">$13.99</span></div>
+        <div class="mi"><span class="mi__name">Beef Tails</span><span class="mi__dots"></span><span class="mi__price">$15.99</span></div>
+      </div>
+      <div class="menu-cat reveal">
+        <h3>To Drink &amp; Finish <small>Ichimliklar</small></h3>
+        <div class="mi"><span class="mi__name">Tea from the samovar</span><span class="mi__dots"></span><span class="mi__price">$2.00</span></div>
+        <div class="mi"><span class="mi__name">Kompot</span><span class="mi__dots"></span><span class="mi__price">$2.00</span></div>
+        <div class="mi"><span class="mi__name">Tarhun &amp; Duchess sodas</span><span class="mi__dots"></span><span class="mi__price">$2.00</span></div>
+        <div class="mi"><span class="mi__name">Borjomi</span><span class="mi__dots"></span><span class="mi__price">$3.00</span></div>
+        <div class="mi"><span class="mi__name">Blintzes with Sweet Cheese</span><span class="mi__dots"></span><span class="mi__price">$7.99</span></div>
+        <div class="mi"><span class="mi__name">Full bar — wine, beer &amp; spirits</span><span class="mi__dots"></span><span class="mi__price">&nbsp;</span></div>
+      </div>
+    </div>
+    <div class="menu-cta reveal">
+      <a href="https://www.foodbooking.com" target="_blank" rel="noopener noreferrer" class="btn btn--primary">Full Menu &amp; Online Ordering</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ REVIEWS ═══ -->
+<section class="section section--cream" id="reviews">
+  <div class="container">
+    <div class="section__head reveal">
+      <span class="section__kicker">Mehmonlar aytadi — Guests say</span>
+      <h2 class="section__title">Word travels down the avenue</h2>
+    </div>
+    <div class="reviews">
+      <figure class="review reveal">
+        <div class="review__stars">★★★★★</div>
+        <blockquote class="review__text">"Great food, great staff, great interior, great prices."</blockquote>
+        <figcaption class="review__src">Google review</figcaption>
+      </figure>
+      <figure class="review reveal">
+        <div class="review__stars">★★★★★</div>
+        <blockquote class="review__text">"The liver is luxuriously soft on the inside and crispy seared on the outside — you won't find it better anywhere."</blockquote>
+        <figcaption class="review__src">Julia · food blogger</figcaption>
+      </figure>
+      <figure class="review reveal">
+        <div class="review__stars">★★★★★</div>
+        <blockquote class="review__text">"Everything is so fresh and amazingly delicious, with the right amount of spices. The cheburek is a delicious art of food."</blockquote>
+        <figcaption class="review__src">Viktor · Local Guide</figcaption>
+      </figure>
+      <figure class="review reveal">
+        <div class="review__stars">★★★★★</div>
+        <blockquote class="review__text">"If you like Uzbek food, there's no better place than Omar Khayyam."</blockquote>
+        <figcaption class="review__src">Google review</figcaption>
+      </figure>
+    </div>
+    <div class="rating-strip reveal">
+      <div class="rating"><div class="rating__num">4.4★</div><div class="rating__label">Google · 824 reviews</div></div>
+      <div class="rating"><div class="rating__num">4.3★</div><div class="rating__label">Yelp</div></div>
+      <div class="rating"><div class="rating__num">★★★★</div><div class="rating__label">TripAdvisor · Brighton Beach</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ VISIT ═══ -->
+<section class="section" id="visit">
+  <div class="container">
+    <div class="section__head reveal">
+      <span class="section__kicker">Keling — Приходите</span>
+      <h2 class="section__title">Find us on Coney Island Avenue</h2>
+      <p class="section__lead">First come, first served — no reservations needed. Weekend evenings fill up; come early or call ahead for takeout.</p>
+    </div>
+    <div class="visit">
+      <div class="visit__card reveal">
+        <h3>Hours</h3>
+        <table class="hours">
+          <tr><td>Monday</td><td>11 am – 11 pm</td></tr>
+          <tr class="closed"><td>Tuesday</td><td>Closed</td></tr>
+          <tr><td>Wednesday</td><td>11 am – 11 pm</td></tr>
+          <tr><td>Thursday</td><td>11 am – 11 pm</td></tr>
+          <tr><td>Friday</td><td>11 am – 11 pm</td></tr>
+          <tr><td>Saturday</td><td>11 am – 11 pm</td></tr>
+          <tr><td>Sunday</td><td>11 am – 10 pm</td></tr>
+        </table>
+        <p class="hours-note">Holiday hours may vary — call to confirm.</p>
+      </div>
+      <div class="visit__card reveal">
+        <h3>Contact &amp; Ordering</h3>
+        <div class="visit__row"><span class="ico">✉</span><span><a href="https://maps.google.com/?q=Omar+Khayyam+3159+Coney+Island+Ave+Brooklyn+NY+11235" target="_blank" rel="noopener noreferrer">3159 Coney Island Ave, Brooklyn, NY 11235</a><br><em>Little Odessa — between Brighton Beach &amp; Sheepshead Bay</em></span></div>
+        <div class="visit__row"><span class="ico">☎</span><span><a href="tel:+17189753664">(718) 975-3664</a> — takeout &amp; questions</span></div>
+        <div class="visit__row"><span class="ico">✦</span><span>Dine-in · Takeout · Delivery · $20–70 per person, family style</span></div>
+        <div class="order-btns">
+          <a class="order-btn" href="https://www.foodbooking.com" target="_blank" rel="noopener noreferrer">Order Direct</a>
+          <a class="order-btn" href="https://www.grubhub.com/restaurant/omar-khayyam-3159-coney-island-ave-brooklyn/876811" target="_blank" rel="noopener noreferrer">Grubhub</a>
+          <a class="order-btn" href="https://www.doordash.com" target="_blank" rel="noopener noreferrer">DoorDash</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ═══ FOOTER ═══ -->
+<footer class="footer">
+  <svg class="girih" viewBox="0 0 800 110" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <!-- 8-point girih star band — the Samarkand ceramic nod -->
+    <defs>
+      <g id="star8">
+        <rect x="-30" y="-30" width="60" height="60" fill="none" stroke="#F5F1E4" stroke-width="2"/>
+        <rect x="-30" y="-30" width="60" height="60" fill="none" stroke="#F5F1E4" stroke-width="2" transform="rotate(45)"/>
+      </g>
+    </defs>
+    <use href="#star8" transform="translate(50 55)"/>
+    <use href="#star8" transform="translate(190 55)"/>
+    <use href="#star8" transform="translate(330 55)"/>
+    <use href="#star8" transform="translate(470 55)"/>
+    <use href="#star8" transform="translate(610 55)"/>
+    <use href="#star8" transform="translate(750 55)"/>
+  </svg>
+  <div class="container">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <div class="logo">Omar <span>Khayyam</span></div>
+        <p>Uzbek &amp; Central Asian kitchen in Brooklyn's Little Odessa. The samovar is on.</p>
+      </div>
+      <div class="footer__col">
+        <h4>Visit</h4>
+        <ul>
+          <li>3159 Coney Island Ave</li>
+          <li>Brooklyn, NY 11235</li>
+          <li><a href="tel:+17189753664">(718) 975-3664</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h4>Follow</h4>
+        <ul>
+          <li><a href="https://www.instagram.com/khayyam_ci" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+          <li><a href="https://www.yelp.com/biz/omar-khayyam-brooklyn-4" target="_blank" rel="noopener noreferrer">Yelp</a></li>
+          <li><a href="https://maps.google.com/?q=Omar+Khayyam+3159+Coney+Island+Ave+Brooklyn" target="_blank" rel="noopener noreferrer">Google Maps</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p>© <span id="year">2026</span> Omar Khayyam Restaurant · Brooklyn, NY</p>
+      <p>Demo crafted by <a href="https://darstac.com/" target="_blank" rel="noopener noreferrer">Darstac</a></p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+'use strict';
+document.addEventListener('DOMContentLoaded', function(){
+  var header = document.getElementById('header');
+  var ticking = false;
+  window.addEventListener('scroll', function(){
+    if(!ticking){
+      requestAnimationFrame(function(){
+        header.classList.toggle('scrolled', window.scrollY > 40);
+        ticking = false;
+      });
+      ticking = true;
+    }
+  }, {passive:true});
+
+  var toggle = document.getElementById('nav-toggle');
+  var menu = document.getElementById('nav-menu');
+  toggle.addEventListener('click', function(){
+    var active = toggle.classList.toggle('active');
+    menu.classList.toggle('active');
+    toggle.setAttribute('aria-expanded', active);
+    document.body.style.overflow = active ? 'hidden' : '';
+  });
+  menu.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){
+      toggle.classList.remove('active');
+      menu.classList.remove('active');
+      toggle.setAttribute('aria-expanded','false');
+      document.body.style.overflow = '';
+    });
+  });
+
+  var reveals = document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){ e.target.classList.add('is-visible'); io.unobserve(e.target); }
+      });
+    }, {threshold:.06, rootMargin:'0px 0px -30px 0px'});
+    reveals.forEach(function(el){ io.observe(el); });
+  } else {
+    reveals.forEach(function(el){ el.classList.add('is-visible'); });
+  }
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // highlight today's row in the hours table
+  var rows = document.querySelectorAll('.hours tr');
+  var day = (new Date().getDay() + 6) % 7; // Mon=0
+  if(rows[day]) rows[day].classList.add('today');
+});
+})();
+</script>
+</body>
+</html>
